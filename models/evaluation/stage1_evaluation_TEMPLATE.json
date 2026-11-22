@@ -1,0 +1,23 @@
+{
+  "_instructions": "Fill every null/empty value from YOUR training notebook, then import with: python -m database.import_evaluation <this file>. Provide the confusion matrix ([[TN, FP], [FN, TP]]) and the metrics are derived for you. Delete any split you do not have. Do not guess numbers - the importer rejects inconsistent values.",
+  "stage": 1,
+  "model_name": "StandardScaler + RBF SVM",
+  "model_version": "stage1_svm_baseline_20261029",
+  "dataset_name": null,
+  "dataset_version": null,
+  "evaluated_on": null,
+  "n_train": null,
+  "n_validation": null,
+  "n_test": null,
+  "class_labels": [
+    "human",
+    "AI-generated"
+  ],
+  "positive_label": "AI-generated",
+  "source_note": "e.g. Colab notebook name / cell used to compute these numbers",
+  "splits": {
+    "test": {
+      "confusion_matrix": null
+    }
+  }
+}

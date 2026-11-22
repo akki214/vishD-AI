@@ -1,0 +1,33 @@
+# Secrets
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# User data and recordings
+uploads/
+audio_storage/
+demo_data/
+*.wav
+*.mp3
+*.flac
+
+# Logs and temporary results
+logs/
+*.log
+results/
+backups/
+*.sql
+*.dump
+*.backup
+
+# OS files
+.DS_Store
+Thumbs.db

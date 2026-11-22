@@ -1,0 +1,18 @@
+{
+  "model_name": "Character TF-IDF + Logistic Regression",
+  "model_version": "stage2_text_baseline_v3",
+  "input": "Hindi or supported transcript text",
+  "output_labels": {
+    "0": "legitimate_like",
+    "1": "phishing_like"
+  },
+  "feature_type": "character-level TF-IDF n-grams",
+  "model_path": "/content/drive/MyDrive/Voice_Phishing_Project_Backup_20261029_062318/hindi/vishguard_stage2_text_baseline_v3.joblib",
+  "module_path": "/content/drive/MyDrive/Voice_Phishing_Project_Backup_20261029_062318/hindi/vishguard_stage2.py",
+  "limitations": [
+    "Synthetic phishing data generated with gTTS.",
+    "Dataset source and voice-origin confounding remain.",
+    "Probability scores are not necessarily calibrated.",
+    "Not validated for real-world banking calls."
+  ]
+}

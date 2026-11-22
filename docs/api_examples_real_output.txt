@@ -1,0 +1,64 @@
+### 1. POST /analyze (upload + consent)
+{
+  "saved": true,
+  "test_id": "VG-20261114-D13770",
+  "audio_stored": true
+}
+### 2. GET /analytics/overview
+{
+  "total": 17,
+  "success": 13,
+  "partial": 1,
+  "failed": 3,
+  "human_voice": 11,
+  "ai_voice": 3,
+  "legitimate": 10,
+  "phishing": 3,
+  "avg_processing_time": 0.14392857142857143
+}
+### 3. GET /analytics/history?voice=human&status=success&page_size=1
+{
+  "total": 10,
+  "page": 1,
+  "pages": 10,
+  "items": [
+    {
+      "test_id": "VG-20261114-D13770",
+      "audio_filename": "e2e_hindi_call.wav",
+      "audio_format": "wav",
+      "audio_size": 192044,
+      "duration_seconds": 6.0,
+      "transcript_source": "manual",
+      "voice_prediction": "human",
+      "voice_probability": 0.9941960263029772,
+      "phishing_prediction": "legitimate_like",
+      "phishing_probability": 0.8420664516602954,
+      "processing_time": 0.343,
+      "execution_status": "success",
+      "audio_state": "retained",
+      "audio_url": "/analytics/history/VG-20261114-D13770/audio"
+    }
+  ]
+}
+### 4. GET audio (reader, inline) / download as reader / download as admin
+HTTP/1.1 200 OK
+cache-control: private, no-store
+x-content-type-options: nosniff
+content-type: audio/wav
+content-disposition: inline; filename="VG-20261114-D13770.wav"
+stream == original
+download as reader -> 403
+download as admin  -> 200
+### 5. Errors / auth
+no key -> 401
+invalid id -> 422
+{"detail":"Test record not found."} -> 404
+{"detail":[{"type":"less_than_equal","loc":["query","page_size"],"msg":"Input should be less than or equal to 100","input":"999","ctx":{"le":100}}]} -> 422
+### 6. CSV export
+﻿test_id,timestamp,audio_filename,audio_format,audio_size,duration_seconds,audio_stored,language,transcript,transcript_source,voice_prediction,voice_probability,voice_prob_ai,phishing_prediction,phishing_probability,phishing_prob_phishing,processing_time,execution_status,error_categories,error_mes
+VG-20261114-D13770,2026-11-14T06:34:43.586966+00:00,e2e_hindi_call.wav,wav,192044,6.0,yes,Hindi,आपका बैंक खाता बंद हो जाएगा,manual,human,0.9941960263029772,0.0058039736970228436,legitimate_like,0.8420664516602954,0.15793354833970466,0.343,success,,,,,api,F
+### 7. DELETE as reader / admin
+{"detail":"This action needs the admin API key."} -> 403
+{"test_id":"VG-20261114-D13770","record_deleted":true,"audio_deleted":true} -> 200
+after delete GET -> 404
+files left for this test: 0

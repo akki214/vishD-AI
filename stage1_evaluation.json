@@ -1,0 +1,25 @@
+{
+  "stage": 1,
+  "model_name": "StandardScaler + RBF SVM",
+  "model_version": "stage1_svm_baseline_20261029",
+  "dataset_name": "VISHGUARD Hindi Voice Dataset",
+  "dataset_version": "leakage_aware_split_manifest_20261029",
+  "evaluated_on": "2026-11-11",
+  "n_train": 1582,
+  "n_validation": 340,
+  "n_test": 328,
+  "class_labels": [
+    "human",
+    "AI-generated"
+  ],
+  "positive_label": "AI-generated",
+  "source_note": "VISHGUARD_Two_Step_Classification.ipynb; Stage 1 SVM baseline. Split counts from leakage_aware_split_manifest.csv; confusion matrix from the recorded test evaluation.",
+  "splits": {
+    "test": {
+      "confusion_matrix": [
+        [105, 0],
+        [1, 222]
+      ]
+    }
+  }
+}

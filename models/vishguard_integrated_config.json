@@ -1,0 +1,20 @@
+{
+  "project": "VISHGUARD",
+  "version": "vishguard_integrated_v1",
+  "stage1": {
+    "module": "/content/drive/MyDrive/VISHGUARD_Stage1_Artifacts_20261029/vishguard_authenticity.py",
+    "model": "/content/drive/MyDrive/VISHGUARD_Stage1_Artifacts_20261029/vishguard_authenticity_svm.joblib",
+    "task": "voice_authenticity_detection"
+  },
+  "stage2": {
+    "module": "/content/drive/MyDrive/Voice_Phishing_Project_Backup_20261029_062318/hindi/vishguard_stage2.py",
+    "model": "/content/drive/MyDrive/Voice_Phishing_Project_Backup_20261029_062318/hindi/vishguard_stage2_text_baseline_v3.joblib",
+    "task": "transcript_phishing_risk"
+  },
+  "integration_module": "/content/drive/MyDrive/Voice_Phishing_Project_Backup_20261029_062318/hindi/vishguard_integrated.py",
+  "input_requirements": [
+    "audio_path",
+    "transcript"
+  ],
+  "important_note": "Stage 2 requires a transcript. Speech-to-text is not included in this integration module."
+}

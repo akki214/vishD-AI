@@ -1,0 +1,18 @@
+streamlit>=1.40,<2
+SQLAlchemy>=2.0,<3
+psycopg[binary]>=3.2,<4
+python-dotenv>=1.0
+numpy>=1.26
+pandas>=2.1
+plotly>=5.24
+matplotlib>=3.8   # graphs inside the Batch PDF report (PDF still works without it)
+librosa>=0.10.2
+soundfile>=0.12.1
+# Models were trained/pickled with scikit-learn 1.6.1 - keep this pinned.
+scikit-learn==1.6.1
+joblib>=1.4
+reportlab>=4.0
+tzdata>=2024.1  # time zones on Windows
+pytest>=8.0
+# Speech-to-text (Hindi ASR). Model weights download on first use.
+faster-whisper>=1.0.3

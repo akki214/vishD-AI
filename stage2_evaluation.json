@@ -1,0 +1,25 @@
+{
+  "stage": 2,
+  "model_name": "Character TF-IDF + Logistic Regression",
+  "model_version": "stage2_text_baseline_v3",
+  "dataset_name": "VISHGUARD Hindi Voice Dataset",
+  "dataset_version": "leakage_aware_split_manifest_20261029",
+  "evaluated_on": "2026-11-13",
+  "n_train": null,
+  "n_validation": null,
+  "n_test": 339,
+  "class_labels": [
+    "legitimate",
+    "phishing"
+  ],
+  "positive_label": "phishing",
+  "source_note": "VISHGUARD_Two_Step_Classification.ipynb; Stage 2 character TF-IDF + Logistic Regression final test checkpoint. Test metrics from vishguard_stage2_test_metrics_v3.json.",
+  "splits": {
+    "test": {
+      "confusion_matrix": [
+        [227, 0],
+        [0, 112]
+      ]
+    }
+  }
+}

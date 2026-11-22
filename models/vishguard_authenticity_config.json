@@ -1,0 +1,21 @@
+{
+  "project": "VISHGUARD",
+  "stage": 1,
+  "task": "voice_authenticity_detection",
+  "labels": {
+    "0": "human",
+    "1": "AI-generated"
+  },
+  "sample_rate": 16000,
+  "n_mfcc": 20,
+  "max_audio_seconds": 10,
+  "feature_count": 40,
+  "feature_method": "mean and standard deviation of MFCCs",
+  "model_type": "StandardScaler + RBF SVM",
+  "dataset_language": "Hindi",
+  "limitations": [
+    "Current dataset has source and generator confounds.",
+    "Test metrics do not guarantee generalization to unseen generators.",
+    "Predicted probabilities are not necessarily calibrated."
+  ]
+}
